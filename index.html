@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jonard Fernandez — BSIT student personal portfolio and personality profile.">
+  <title>Jonard Fernandez | My Story & Personality</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --ink:#182033;
+      --muted:#65708a;
+      --line:#e7eaf2;
+      --accent:#6c5ce7;
+      --accent2:#8b7cf6;
+      --soft:#efedff;
+      --gold:#e6a63b;
+      --shadow:0 18px 45px rgba(27,35,65,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,234,242,.8)}
+    .nav-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font-weight:800;letter-spacing:-.02em}
+    .brand span{color:var(--accent)}
+    .links{display:flex;gap:20px;flex-wrap:wrap;font-size:.93rem;color:var(--muted)}
+    .links a:hover{color:var(--accent)}
+    .hero{max-width:1120px;margin:auto;padding:90px 24px 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;background:var(--soft);color:var(--accent);border-radius:999px;font-weight:700;font-size:.82rem}
+    h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;letter-spacing:-.065em;margin:20px 0}
+    .gradient{background:linear-gradient(110deg,var(--accent),#9a6df0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:1.1rem;color:var(--muted);max-width:650px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{padding:12px 18px;border-radius:13px;font-weight:750;border:1px solid var(--line);background:var(--card)}
+    .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .btn:hover{transform:translateY(-1px)}
+    .portrait-card{background:var(--card);padding:14px;border-radius:30px;box-shadow:var(--shadow);transform:rotate(2deg)}
+    .portrait-card img{width:100%;height:410px;object-fit:cover;border-radius:22px;display:block}
+    section{max-width:1120px;margin:auto;padding:70px 24px}
+    .section-head{margin-bottom:28px}
+    .kicker{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+    h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.05;letter-spacing:-.04em;margin:8px 0}
+    .lead{color:var(--muted);max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(27,35,65,.05)}
+    .card h3{margin-top:0;font-size:1.35rem}
+    .pill{display:inline-block;background:#f0efff;color:#5c4bd5;border-radius:999px;padding:5px 10px;margin:4px 4px 0 0;font-size:.78rem;font-weight:700}
+    .trait-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .trait{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+    .trait strong{display:block;margin-bottom:5px}
+    .trait p{margin:0;color:var(--muted);font-size:.88rem}
+    .ocean-table{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+    .row{display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+    .row:last-child{border-bottom:0}
+    .cell{padding:16px;border-right:1px solid var(--line);font-size:.9rem}
+    .cell:last-child{border-right:0}
+    .head{font-weight:800;background:#fafaff}
+    .personality{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .animal{position:relative;overflow:hidden}
+    .animal .emoji{font-size:3rem}
+    .animal.lion{border-top:5px solid #c98525}
+    .animal.golden{border-top:5px solid #e0ad44}
+    .animal small{color:var(--muted)}
+    .memory{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:center}
+    .memory img{width:100%;height:460px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+    .quote{font-size:1.3rem;font-weight:650;line-height:1.5;border-left:4px solid var(--accent);padding-left:20px;margin:24px 0}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .gallery img{width:100%;height:260px;object-fit:cover;border-radius:20px;transition:.25s}
+    .gallery img:hover{transform:scale(1.02)}
+    footer{background:#151a29;color:#dfe3f0;padding:45px 24px;text-align:center}
+    footer p{margin:7px 0;color:#aeb7ce}
+    .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    @media(max-width:850px){
+      .hero,.memory,.personality,.grid{grid-template-columns:1fr}
+      .trait-grid{grid-template-columns:repeat(2,1fr)}
+      .ocean-table{overflow:auto}
+      .row{min-width:850px}
+      .portrait-card img{height:350px}
+      .gallery{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:520px){
+      .links{display:none}
+      .hero{padding-top:55px}
+      .trait-grid,.gallery{grid-template-columns:1fr}
+      .gallery img{height:330px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Jonard <span>Fernandez</span></div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#ocean">OCEAN</a>
+        <a href="#logb">LOGB</a>
+        <a href="#guitar">My Guitar</a>
+        <a href="#memories">Memories</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">BSIT Student · Personal Profile</div>
+      <h1>My story,<br><span class="gradient">personality & memories.</span></h1>
+      <p>
+        I’m <strong>Jonard Fernandez</strong>, a BSIT student. This page brings together
+        the parts of my personality, relationships, childhood memories, and a meaningful
+        family keepsake that tells a little more about who I am.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#about">Explore my story</a>
+        <a class="btn" href="#guitar">See my grandfather’s guitar</a>
+      </div>
+    </div>
+    <div class="portrait-card">
+      <img src="images/childhood-2.jpg" alt="Jonard as a child">
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head">
+      <div class="kicker">01 · About Me</div>
+      <h2>A little about Jonard</h2>
+      <p class="lead">
+        Personality is not just one label. It can show differently depending on the people
+        around us and the situations we experience. My results describe how I tend to connect
+        with family, friends, and people I am only beginning to know.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>My identity</h3>
+        <p>
+          <strong>Jonard Fernandez</strong><br>
+          Bachelor of Science in Information Technology (BSIT)
+        </p>
+        <p>
+          I am continuing to learn about myself while also growing through school,
+          relationships, experiences, and the memories that shaped me.
+        </p>
+      </div>
+      <div class="card">
+        <h3>What matters to me</h3>
+        <span class="pill">Family</span>
+        <span class="pill">Friendship</span>
+        <span class="pill">Creativity</span>
+        <span class="pill">Understanding others</span>
+        <span class="pill">Personal growth</span>
+        <span class="pill">Memories</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ocean">
+    <div class="section-head">
+      <div class="kicker">02 · Big Five</div>
+      <h2>My OCEAN Personality</h2>
+      <p class="lead">
+        The Big Five Personality Framework looks at Openness, Conscientiousness, Extraversion,
+        Agreeableness, and Neuroticism. My responses show that these traits can appear
+        differently depending on my relationship with someone.
+      </p>
+    </div>
+
+    <div class="trait-grid" style="margin-bottom:24px">
+      <div class="trait"><strong>🌱 Openness</strong><p>Open to ideas, feelings, different values, and experiences.</p></div>
+      <div class="trait"><strong>✓ Conscientiousness</strong><p>Careful, responsible, respectful of commitments and boundaries.</p></div>
+      <div class="trait"><strong>💬 Extraversion</strong><p>Talkative and sociable when comfortable with the people around me.</p></div>
+      <div class="trait"><strong>🤝 Agreeableness</strong><p>Flexible and willing to prioritize harmony with others.</p></div>
+      <div class="trait"><strong>🌧️ Neuroticism</strong><p>More willing to show stress or vulnerability in trusted relationships.</p></div>
+    </div>
+
+    <div class="ocean-table">
+      <div class="row">
+        <div class="cell head">Trait</div><div class="cell head">Family</div><div class="cell head">Friends</div><div class="cell head">New Friends</div>
+      </div>
+      <div class="row">
+        <div class="cell"><strong>Openness</strong></div>
+        <div class="cell">Comfortable sharing creative interests and respecting family beliefs.</div>
+        <div class="cell">Enjoys new activities and discussing different ideas.</div>
+        <div class="cell">Curious about other people's backgrounds and perspectives.</div>
+      </div>
+      <div class="row">
+        <div class="cell"><strong>Conscientiousness</strong></div>
+        <div class="cell">Careful with responsibilities, health, safety, and family commitments.</div>
+        <div class="cell">Mindful of boundaries, promises, and other people's time.</div>
+        <div class="cell">Polite, cautious, and respectful of personal space.</div>
+      </div>
+      <div class="row">
+        <div class="cell"><strong>Extraversion</strong></div>
+        <div class="cell">Talkative and comfortable sharing daily life and memories.</div>
+        <div class="cell">Enjoys lively conversations, jokes, outings, and group activities.</div>
+        <div class="cell">Uses approachable small talk to build comfort and rapport.</div>
+      </div>
+      <div class="row">
+        <div class="cell"><strong>Agreeableness</strong></div>
+        <div class="cell">Values family harmony and avoids unnecessary arguments.</div>
+        <div class="cell">Flexible with activities and group decisions.</div>
+        <div class="cell">Accommodating while getting to know someone.</div>
+      </div>
+      <div class="row">
+        <div class="cell"><strong>Neuroticism</strong></div>
+        <div class="cell">More open about stress and vulnerability in a safe environment.</div>
+        <div class="cell">Can lean on close friends during difficult moments.</div>
+        <div class="cell">Tries to manage first emotional reactions and stay calm.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logb">
+    <div class="section-head">
+      <div class="kicker">03 · LOGB Personality</div>
+      <h2>My personality animal: 🦁 Lion</h2>
+      <p class="lead">
+        The LOGB personality test describes four types. The highest score is the dominant
+        type, while the second-highest score is the sub-dominant type. My dominant result is
+        <strong>Lion</strong>.
+      </p>
+    </div>
+    <div class="personality">
+      <div class="card animal lion">
+        <div class="emoji">🦁</div>
+        <h3>Lion — Dominant Type</h3>
+        <p>
+          Lions are decisive, goal-oriented, independent, persistent, and comfortable taking
+          initiative. This result suggests a side of me that is willing to make decisions,
+          take responsibility, and move forward instead of always waiting for someone else
+          to lead.
+        </p>
+        <small>Key qualities: decisive · persistent · independent · goal-oriented · initiative</small>
+      </div>
+      <div class="card animal golden">
+        <div class="emoji">🐕</div>
+        <h3>Golden Retriever — The Relationship-Oriented Type</h3>
+        <p>
+          Golden Retrievers are loyal, patient, empathetic, supportive, dependable, and
+          relationship-oriented. This type values trust, cooperation, emotional support,
+          and strong connections with other people.
+        </p>
+        <p>
+          A Golden Retriever personality is often the person who listens, stays patient,
+          helps others feel comfortable, and remains dependable when someone needs support.
+          Even when it is not the dominant result, these qualities can complement a Lion's
+          confidence by adding empathy, patience, and consideration for others.
+        </p>
+        <small>Key qualities: loyal · patient · empathetic · supportive · dependable</small>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>🦦 Otter</h3>
+        <p>Enthusiastic, outgoing, communicative, fun-loving, and motivated by social interaction.</p>
+      </div>
+      <div class="card">
+        <h3>🦫 Beaver</h3>
+        <p>Accurate, analytical, detail-oriented, thorough, organized, and focused on quality.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guitar">
+    <div class="section-head">
+      <div class="kicker">04 · Family Heritage</div>
+      <h2>My Grandfather’s Guitar</h2>
+      <p class="lead">An inherited object can carry memories that cannot be replaced by anything new.</p>
+    </div>
+    <div class="memory">
+      <img src="images/grandfathers-guitar.jpg" alt="My grandfather's guitar">
+      <div class="card">
+        <h3>More than an instrument</h3>
+        <p>
+          My Grandfather’s Guitar was inherited from my grandfather on my mother's side of
+          the family. It is important to me because it reminds me of the passion, storytelling,
+          and warmth he brought into every room whenever he played it.
+        </p>
+        <p>
+          What makes it special is that it still carries the clear marks of a lifetime of
+          music—scratches on the pickguard, worn-down frets, and smooth, aged wood where his
+          hands rested for decades. He did not need fancy stage setups or expensive gear;
+          he just held what he had, tuned it by ear, and filled the room with song.
+        </p>
+        <div class="quote">
+          “The guitar is far more than an instrument to me. It is a reminder of his creativity,
+          joyful spirit, and the comfort he brought to our family through music.”
+        </div>
+        <p>
+          Holding this guitar makes me feel deeply connected to him. It allows me to cherish
+          the harmony, resilience, and memories he left behind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <div class="section-head">
+      <div class="kicker">05 · Memories</div>
+      <h2>Pieces of my story</h2>
+      <p class="lead">
+        These photographs are small snapshots of the past, but together they help tell the
+        story behind the person I am becoming.
+      </p>
+    </div>
+    <div class="gallery">
+      <img src="images/childhood-1.jpg" alt="Childhood memory with family">
+      <img src="images/family-memory.jpg" alt="Family memory">
+      <img src="images/childhood-2.jpg" alt="Childhood portrait">
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="text-align:center;padding:40px">
+      <div class="kicker">06 · Closing Thought</div>
+      <h2>Who I am is still a story in progress.</h2>
+      <p class="lead" style="margin:0 auto">
+        My personality results are not a box that defines everything about me. They are a
+        way to understand some of my tendencies—how I lead, connect, support others, and
+        respond to different relationships. My family, friends, experiences, and memories
+        continue to shape who I become.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Jonard Fernandez</strong>
+    <p>BSIT · Personal Personality & Heritage Profile</p>
+    <p>Made as a personal digital story.</p>
+  </footer>
+</body>
+</html>
